@@ -1,0 +1,76 @@
+# Approved fixes, in the order they should be tried.
+# "findings" are the mock check codes a fix addresses (see data/devices.json).
+# Fix ids are shared by NLU, policy and memory: do not rename without telling the team.
+wifi:
+  check_tool: check_network
+  target_label: device ID
+  fixes:
+    - id: wifi_toggle
+      title: Turn Wi-Fi off and on
+      steps: Switch Wi-Fi off, wait 10 seconds, switch it on and reconnect.
+      aliases: [toggled wifi, turned wifi off and on]
+    - id: router_restart
+      title: Restart the router
+      steps: Unplug the router, wait 30 seconds, plug it in and wait two minutes.
+      findings: [gateway_unreachable]
+      aliases: [restarted the router, rebooted the router]
+    - id: forget_network
+      title: Forget and rejoin the network
+      steps: Remove the saved network, then connect again and re-enter the key.
+      findings: [no_ip_address]
+      aliases: [forgot the network, rejoined the network]
+vpn:
+  check_tool: check_vpn
+  target_label: device ID
+  fixes:
+    - id: vpn_reconnect
+      title: Disconnect and reconnect the VPN
+      steps: Quit the VPN client fully, reopen it and connect.
+      aliases: [reconnected the vpn]
+    - id: vpn_service_restart
+      title: Restart the VPN client service
+      steps: Restart the computer so the VPN service starts again.
+      findings: [service_stopped]
+      aliases: [restarted the computer, rebooted]
+    - id: vpn_renew_certificate
+      title: Renew the VPN certificate
+      steps: Open the self-service portal and request a new certificate.
+      findings: [certificate_expired]
+      aliases: [renewed the certificate]
+printer:
+  check_tool: check_printer
+  target_label: printer ID
+  fixes:
+    - id: printer_power_cycle
+      title: Restart the printer
+      steps: Switch the printer off, wait 30 seconds and switch it on.
+      findings: [printer_offline]
+      aliases: [restarted the printer, turned the printer off and on]
+    - id: printer_clear_queue
+      title: Clear the print queue
+      steps: Open the print queue and cancel all waiting jobs.
+      findings: [queue_stuck]
+      aliases: [cleared the queue]
+    - id: printer_reload_paper
+      title: Reload paper
+      steps: Remove the tray, clear any jam and reload the paper.
+      findings: [paper_jam]
+      aliases: [reloaded paper, cleared the jam]
+performance:
+  check_tool: check_performance
+  target_label: device ID
+  fixes:
+    - id: perf_restart
+      title: Restart the computer
+      steps: Save your work and restart.
+      aliases: [restarted the computer, rebooted]
+    - id: perf_close_apps
+      title: Close heavy applications
+      steps: Open the task manager and close applications using the most memory.
+      findings: [memory_pressure]
+      aliases: [closed applications, closed apps]
+    - id: perf_free_disk
+      title: Free disk space
+      steps: Empty the recycle bin and remove files you no longer need.
+      findings: [disk_full]
+      aliases: [freed disk space, deleted files]
