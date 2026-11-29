@@ -22,6 +22,8 @@ def pending(group_id: str) -> list[str]:
     report = ROOT / "report" / f"Group_{group_id}_A1_PhaseI_Report.pdf"
     if not report.exists():
         problems.append(f"report/{report.name} is missing")
+    if "https://github.com/" not in (ROOT / "README.md").read_text(encoding="utf-8"):
+        problems.append("README.md has no repository link")
     stream = (ROOT / "STREAM_LINK.txt").read_text(encoding="utf-8")
     if not re.search(r"https://\S+", stream):
         problems.append("STREAM_LINK.txt has no link")

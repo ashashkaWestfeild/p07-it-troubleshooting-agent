@@ -2,11 +2,9 @@
 import json
 
 import pytest
-from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
 from app import config
-from interface.api import app
 from app.models import Category, Extraction
 from app.playbook import load_playbook
 
@@ -37,7 +35,3 @@ def test_every_device_fault_has_a_fix():
 def test_extraction_rejects_unexpected_fields():
     with pytest.raises(ValidationError):
         Extraction.model_validate({"intent": "other", "command": "format c:"})
-
-
-def test_api_health():
-    assert TestClient(app).get("/health").json() == {"status": "ok"}

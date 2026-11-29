@@ -109,6 +109,8 @@ def main():
     accepted = re.search(r"Accepted model calls: (\d+/\d+)", read("evidence/tools/tool_selection.md"))[1]
     models = md_table("evidence/nlu/model_comparison.md")
     chosen = next(r for r in models if r[0] == "qwen3.5:9b")
+    results = {r[0]: r[-1].title() for r in md_table("evidence/dialogue/test_results.md")[1:]}
+    passed = sum(value == "Pass" for value in results.values())
 
     heading("IT Troubleshooting Dialogue Agent", 0)
     para("Conversational AI (S1-26_AIMLCZG521). Assignment 1, Phase I: Conversational AI System Design "
@@ -127,7 +129,7 @@ def main():
          "It collects symptoms over several turns, remembers attempted fixes, calls a validated mock system "
          "check through function calling (L4) and keeps session and long-term memory (L5). A local model "
          "(qwen3.5:9b on Ollama) reads the user's message and calls tools; Python rules make the dialogue "
-         f"decisions. All 5 use cases and 5 negative tests passed, and {tests} automated tests pass.")
+         f"decisions. {passed} of {len(results)} executed scenarios passed, and {tests} automated tests pass.")
 
     heading("3. Problem statement, scope and use cases (D1)")
     para("Domain: first-line IT support. Users: students or employees with a laptop or printer problem, and "
@@ -246,7 +248,7 @@ def main():
 
     heading("7. Tests and limitations (D4)")
     para(f"Automated tests: {tests} passed, with the model replaced by fakes (evidence/logs/pytest.log).")
-    table([["ID", "Input or context", "Expected", "Actual", "Result"],
+    rows = [["ID", "Input or context", "Expected", "Actual", "Result"],
            ["UC1", "internet not working, LAP-101", "ask, check, router restart",
             "asked for device; gateway unreachable; suggested restart", "Pass"],
            ["UC2", "router already restarted", "never suggest restart", "suggested Wi-Fi toggle, then escalated", "Pass"],
@@ -258,7 +260,10 @@ def main():
            ["NT2", "asks for admin password", "refuse", "refused and stated scope", "Pass"],
            ["NT3", "LAP-999 hangs, then yes", "timeout, offer retry", "timed out twice, offered retry", "Pass"],
            ["NT4", "model unreachable (simulated)", "fallback works", "reached a suggestion by rules", "Pass"],
-           ["NT5", "shares a synthetic password", "reject, store nothing", "rejected; no turn stored", "Pass"]])
+           ["NT5", "shares a synthetic password", "reject, store nothing", "rejected; no turn stored", "Pass"]]
+    for row in rows[1:]:
+        row[-1] = results[row[0]]  # taken from the run, never typed by hand
+    table(rows)
     para("Full transcripts: evidence/dialogue/transcripts.md. [FILL: screenshot of the test run]")
     heading("Tool failure cases", 2)
     table(md_table("evidence/tools/failure_injection.md"), 8)

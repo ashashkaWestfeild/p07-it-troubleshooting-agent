@@ -2,6 +2,8 @@
 
 Conversational AI (AIMLCZG521), Assignment 1, Phase I.
 
+Repository: https://github.com/ashashkaWestfeild/p07-it-troubleshooting-agent (private)
+
 ## Purpose
 A multi-turn assistant for Wi-Fi, VPN, printer and slow-computer problems. It collects
 symptoms, remembers fixes already tried, calls a mock system check through model function
@@ -18,8 +20,8 @@ Diagrams and choices: [docs/architecture.md](docs/architecture.md).
 |---|---|---|---|---|
 | Akanksha | `src/dialogue/`, `data/playbook.yaml` | `test_policy.py`, `test_agent.py` | `experiments/dialogue/` | `evidence/dialogue/` |
 | Akash | `src/nlu/` | `test_nlu.py` | `experiments/nlu/` | `evidence/nlu/` |
-| Tushar | `src/tools/`, `data/devices.json` | `test_tools.py` | `experiments/tools/` | `evidence/tools/` |
-| Pritesh | `src/memory/`, `src/interface/` | `test_memory.py` | `experiments/memory/` | `evidence/memory/` |
+| Tushar | `src/tools/`, `data/devices.json` | `test_tools.py`, `test_selector.py` | `experiments/tools/` | `evidence/tools/` |
+| Pritesh | `src/memory/`, `src/interface/` | `test_memory.py`, `test_interface.py` | `experiments/memory/` | `evidence/memory/` |
 
 Shared: `src/app/` (data types, settings, playbook loader, wiring), `tests/test_contracts.py`.
 
@@ -43,7 +45,7 @@ uvicorn interface.api:app --reload
 ```
 API documentation: http://127.0.0.1:8000/docs. Endpoints: `POST /chat`, `GET /health`,
 `GET /users/{user_id}/incidents`, `DELETE /users/{user_id}`.
-CLI commands: `/new`, `/history`, `/forget`, `/help`.
+CLI commands: `/new`, `/history`, `/forget` (asks for confirmation), `/help`.
 
 ## Expected input and output
 ```
