@@ -1,0 +1,30 @@
+{"text": "my internet is not working", "category": "wifi", "target": null, "fixes": [], "symptom": true}
+{"text": "wi-fi keeps dropping every few minutes", "category": "wifi", "target": null, "fixes": [], "symptom": true}
+{"text": "LAP-101 cannot get online since morning", "category": "wifi", "target": "LAP-101", "fixes": [], "symptom": true}
+{"text": "no network on my laptop, I rebooted the router twice", "category": "wifi", "target": null, "fixes": ["router_restart"], "symptom": true}
+{"text": "I switched the wireless off and on again but pages still do not load", "category": "wifi", "target": null, "fixes": ["wifi_toggle"], "symptom": true}
+{"text": "removed the saved network and joined it again, no luck with the internet", "category": "wifi", "target": null, "fixes": ["forget_network"], "symptom": true}
+{"text": "can't reach any website from LAP-103", "category": "wifi", "target": "LAP-103", "fixes": [], "symptom": true}
+{"text": "the VPN will not connect", "category": "vpn", "target": null, "fixes": [], "symptom": true}
+{"text": "VPN on LAP-102 says authentication failed", "category": "vpn", "target": "LAP-102", "fixes": [], "symptom": true}
+{"text": "I closed the VPN app and opened it again, still fails", "category": "vpn", "target": null, "fixes": ["vpn_reconnect"], "symptom": true}
+{"text": "vpn drops after login even though I restarted the computer", "category": "vpn", "target": null, "fixes": ["vpn_service_restart"], "symptom": true}
+{"text": "I got a new certificate yesterday but the vpn still refuses", "category": "vpn", "target": null, "fixes": ["vpn_renew_certificate"], "symptom": true}
+{"text": "cannot access the office tunnel from home with the vpn client", "category": "vpn", "target": null, "fixes": [], "symptom": true}
+{"text": "the printer is not printing", "category": "printer", "target": null, "fixes": [], "symptom": true}
+{"text": "PRN-01 has jobs stuck in the queue", "category": "printer", "target": "PRN-01", "fixes": [], "symptom": true}
+{"text": "print job fails, I already turned the printer off and on", "category": "printer", "target": null, "fixes": ["printer_power_cycle"], "symptom": true}
+{"text": "I cancelled all the waiting print jobs and nothing comes out", "category": "printer", "target": null, "fixes": ["printer_clear_queue"], "symptom": true}
+{"text": "took the paper out and put it back, the printer still shows an error", "category": "printer", "target": null, "fixes": ["printer_reload_paper"], "symptom": true}
+{"text": "PRN-02 appears offline", "category": "printer", "target": "PRN-02", "fixes": [], "symptom": true}
+{"text": "my laptop is very slow", "category": "performance", "target": null, "fixes": [], "symptom": true}
+{"text": "LAP-104 freezes when I open a spreadsheet", "category": "performance", "target": "LAP-104", "fixes": [], "symptom": true}
+{"text": "computer hangs, I have already restarted it", "category": "performance", "target": null, "fixes": ["perf_restart"], "symptom": true}
+{"text": "everything lags even after I shut down the heavy programs", "category": "performance", "target": null, "fixes": ["perf_close_apps"], "symptom": true}
+{"text": "I emptied the recycle bin but the system is still sluggish", "category": "performance", "target": null, "fixes": ["perf_free_disk"], "symptom": true}
+{"text": "it takes ten minutes to boot my PC", "category": "performance", "target": null, "fixes": [], "symptom": true}
+{"text": "what is the weather today", "category": null, "target": null, "fixes": [], "symptom": false}
+{"text": "hello", "category": null, "target": null, "fixes": [], "symptom": false}
+{"text": "can you book a meeting room", "category": null, "target": null, "fixes": [], "symptom": false}
+{"text": "my keyboard has a broken key", "category": null, "target": null, "fixes": [], "symptom": false}
+{"text": "I have not restarted the router yet but the internet is down", "category": "wifi", "target": null, "fixes": [], "symptom": true}
