@@ -29,8 +29,10 @@ using any of it in the report.
 - The input check runs before any text is saved.
 - The old problem is saved as an incident before a change of category.
 - The current incident is saved after every turn that has a category.
-- "Same problem as last time" recalls the newest incident from another session;
-  fixes that did not work are carried over.
+- "Same problem as last time" recalls the best-matching incident from another session:
+  the same device scores 2, each shared symptom word 1, and a tie goes to the most recently
+  updated. Fixes that did not work are carried over.
+- A stored state that can no longer be read starts a fresh session instead of failing.
 - "Forget me" deletes everything and that turn is not saved.
 
 Comparison with memory off: `evidence/memory/memory_comparison.md`.
@@ -40,7 +42,8 @@ Comparison with memory off: `evidence/memory/memory_comparison.md`.
 - No authentication: anyone who can reach the API can read or delete any user.
 - The store does not detect secrets itself; it relies on the input guard.
 - The database is not encrypted.
-- Recall picks the newest incident; it does not compare symptoms.
+- Recall compares words, not meaning: "no internet" and "cannot get online" share no word.
+- Changing device within one problem keeps the fixes tried on the old device.
 - Two simultaneous messages in one session can overwrite each other's state.
 
 ## Questions to be ready for

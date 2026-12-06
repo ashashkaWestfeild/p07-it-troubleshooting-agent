@@ -7,14 +7,20 @@ user cannot read another's data.
 All queries are parameterised. This layer stores what it is given: the caller
 must reject secrets (nlu.guard.check_input) before saving anything.
 """
+import logging
 import sqlite3
+import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+from pydantic import ValidationError
+
 from app import config
 from app.models import Category, Incident, SessionState, Turn
+
+log = logging.getLogger(__name__)
 
 SCHEMA = (
     """CREATE TABLE IF NOT EXISTS sessions (
@@ -37,6 +43,7 @@ SCHEMA = (
         category   TEXT NOT NULL,
         data       TEXT NOT NULL,
         created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL DEFAULT '',
         PRIMARY KEY (user_id, session_id, category))""",
 )
 
@@ -48,6 +55,24 @@ def _now() -> str:
 class MemoryStore:
     def __init__(self, path: Path | str = config.DB_PATH):
         self.path = Path(path)
+        self._schema_ready = False
+        self._schema_lock = threading.Lock()
+
+    def _create_schema(self, connection: sqlite3.Connection) -> None:
+        """Create the tables once per store, not on every connection."""
+        with self._schema_lock:
+            if self._schema_ready:
+                return
+            with connection:
+                for statement in SCHEMA:
+                    connection.execute(statement)
+                # A database made before updated_at existed: add it, using the creation time.
+                columns = {row[1] for row in connection.execute("PRAGMA table_info(incidents)")}
+                if "updated_at" not in columns:
+                    connection.execute(
+                        "ALTER TABLE incidents ADD COLUMN updated_at TEXT NOT NULL DEFAULT ''")
+                    connection.execute("UPDATE incidents SET updated_at = created_at")
+            self._schema_ready = True
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
@@ -60,22 +85,27 @@ class MemoryStore:
         connection = sqlite3.connect(self.path, timeout=5)
         try:
             connection.execute("PRAGMA secure_delete = ON")  # overwrite deleted rows
+            self._create_schema(connection)
             with connection:
-                for statement in SCHEMA:
-                    connection.execute(statement)
                 yield connection
         finally:
             connection.close()
 
     def load_session(self, user_id: str, session_id: str) -> SessionState:
-        """Return the saved state, or a fresh one."""
+        """Return the saved state, or a fresh one.
+
+        A state saved in an older format starts a fresh session instead of failing the turn.
+        """
         with self._connect() as db:
             row = db.execute(
                 "SELECT state FROM sessions WHERE user_id = ? AND session_id = ?",
                 (user_id, session_id)).fetchone()
-        if row is None:
-            return SessionState(session_id=session_id, user_id=user_id)
-        return SessionState.model_validate_json(row[0])
+        if row is not None:
+            try:
+                return SessionState.model_validate_json(row[0])
+            except ValidationError:
+                log.warning("stored session %s could not be read; starting afresh", session_id)
+        return SessionState(session_id=session_id, user_id=user_id)
 
     def save_session(self, state: SessionState) -> None:
         with self._connect() as db:
@@ -108,7 +138,7 @@ class MemoryStore:
     def save_incident(self, incident: Incident) -> None:
         """Insert, or update the incident for this session and category.
 
-        An update keeps the original creation time.
+        An update keeps the original creation time and refreshes updated_at.
         """
         with self._connect() as db:
             key = (incident.user_id, incident.session_id, incident.category.value)
@@ -118,20 +148,20 @@ class MemoryStore:
             created_at = row[0] if row else incident.created_at or _now()
             stored = incident.model_copy(update={"created_at": created_at})
             db.execute(
-                """INSERT INTO incidents (user_id, session_id, category, data, created_at)
-                   VALUES (?, ?, ?, ?, ?)
+                """INSERT INTO incidents (user_id, session_id, category, data, created_at, updated_at)
+                   VALUES (?, ?, ?, ?, ?, ?)
                    ON CONFLICT (user_id, session_id, category)
-                   DO UPDATE SET data = excluded.data""",
-                (*key, stored.model_dump_json(), created_at))
+                   DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at""",
+                (*key, stored.model_dump_json(), created_at, _now()))
 
     def find_incidents(self, user_id: str, category: Category | None = None) -> list[Incident]:
-        """Return this user's past incidents, newest first."""
+        """Return this user's past incidents, most recently updated first."""
         query = "SELECT data FROM incidents WHERE user_id = ?"
         values = [user_id]
         if category is not None:
             query += " AND category = ?"
             values.append(category.value)
-        query += " ORDER BY created_at DESC, rowid DESC"
+        query += " ORDER BY updated_at DESC, rowid DESC"
         with self._connect() as db:
             rows = db.execute(query, values).fetchall()
         return [Incident.model_validate_json(row[0]) for row in rows]

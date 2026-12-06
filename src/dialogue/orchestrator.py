@@ -86,7 +86,8 @@ class Agent:
             return state, ""
 
         past = recall(self.store, state.user_id, extraction.category,             # READ
-                      exclude_session_id=state.session_id)
+                      exclude_session_id=state.session_id,
+                      target_id=state.target_id, symptoms=state.symptoms)
         trace.append(TraceStep(thought="the user refers to an earlier problem",
                                action="recall long-term memory",
                                observation=past.model_dump_json() if past else "nothing found"))
