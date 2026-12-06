@@ -5,9 +5,15 @@ from app import config
 from app.models import Action, Decision, SessionState
 from app.playbook import load_playbook
 
+_SECRET_WORD = (r"\b(password|passwd|passcode|passphrase|pwd|pin|otp|"
+                r"(wi-?fi|wifi|network|wireless|wpa2?|security) key)\b")
+_PROBLEM_WORD = (r"(not|wrong|expired|incorrect|invalid|being|rejected|locked|blocked|"
+                 r"required|needed|asked|changed|reset|forgotten|bent|broken|missing|damaged)\b")
 SECRET_RE = re.compile(
-    r"\b(password|passwd|passcode|pwd|pin|otp)\b\s*(is\b|:|=)\s*"
-    r"(?!(not|wrong|expired|incorrect|invalid|being|rejected)\b)\S+",
+    # "password is X", "the password for wifi is X", "pin: X", "wifi key = X"
+    _SECRET_WORD + r"(\s+(for|of|to)(\s+\S+){1,3}?)?\s*(is\b|was\b|:|=)\s*(?!" + _PROBLEM_WORD + r")\S+"
+    # "my password Synthetic123", "pin 4321": no separator, but the next word has a digit
+    r"|" + _SECRET_WORD + r"\s+(?=\S*\d)\S{4,}",
     re.IGNORECASE)
 
 SAFE_REPLY = "I have no safe suggestion for that. Please contact IT support."

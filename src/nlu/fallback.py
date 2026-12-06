@@ -14,14 +14,16 @@ ID_RE = re.compile(r"\b(LAP|PRN)[- ]?([0-9]{2,3})\b", re.IGNORECASE)
 CATEGORY_RES = [
     (Category.VPN, r"\bvpn\b"),
     (Category.PRINTER, r"\bprint(er|ing|s)?\b"),
-    (Category.WIFI, r"\b(wifi|internet|network|router)\b"),
+    (Category.WIFI, r"\b(wifi|internet|network|router|online)\b"),
     (Category.PERFORMANCE, r"\b(slow|lag(s|ging|gy)?|hang(s|ing)?|freez\w*|sluggish)\b"),
+    # Weaker than "slow": "websites are slow" is a performance problem.
+    (Category.WIFI, r"\bweb ?(site|sites|page|pages)\b"),
 ]
 # Stronger evidence, needed to leave a problem that is already being worked on.
 SWITCH_RES = {
     Category.VPN: r"\bvpn\b",
     Category.PRINTER: r"\bprint(er|ing)?\b",
-    Category.WIFI: r"\b(wifi|internet)\b",
+    Category.WIFI: r"\b(wifi|internet|online)\b",
     Category.PERFORMANCE: r"\b(laptop|computer|pc|system)\b.{0,20}\b(slow|lag\w*|hang\w*|freez\w*)",
 }
 
@@ -50,10 +52,21 @@ def find_category(text: str) -> Category | None:
     return next((c for c, pattern in CATEGORY_RES if re.search(pattern, clean)), None)
 
 
+PROBLEM_RE = (r"\b(not|no|cannot|can't|cant|won't|wont|fail\w*|down|slow|error\w*|stuck|offline|"
+              r"drops?|dropping|disconnect\w*|hang\w*|freez\w*|lag\w*|broken|stopped|issue|problem)\b")
+FINE_RE = r"\b(works?|working|is|seems?|looks?) (fine|ok|okay|well|good)\b"
+
+
 def allows_switch(text: str, current: Category, new: Category) -> bool:
+    """Leave the current problem only for a clear report of a new one.
+
+    "my internet works fine though" names Wi-Fi but reports no problem with it.
+    """
     clean = normalise(text)
     return (bool(re.search(SWITCH_RES[new], clean))
-            and not re.search(SWITCH_RES[current], clean))
+            and not re.search(SWITCH_RES[current], clean)
+            and bool(re.search(PROBLEM_RE, clean))
+            and not re.search(FINE_RE, clean))
 
 
 def is_yes(text: str) -> bool:

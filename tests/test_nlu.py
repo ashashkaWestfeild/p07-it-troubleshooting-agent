@@ -85,6 +85,43 @@ def test_password_problem_without_a_secret_is_allowed(text):
     assert check_input(text) is None
 
 
+# Review of #1: these secrets used to pass the check and were saved.
+@pytest.mark.parametrize("text", ["my password Synthetic123", "my wifi key is abc12345",
+                                  "the password for wifi is abc123", "my pin 4321"])
+def test_secret_without_is_or_colon_is_rejected(text):
+    assert check_input(text) is not None
+
+
+@pytest.mark.parametrize("text", ["my password keeps failing", "password for LAP-101 is wrong",
+                                  "the printer pin is bent", "vpn asks for my password twice"])
+def test_more_password_problems_are_allowed(text):
+    assert check_input(text) is None
+
+
+# Review of #1: "online" was not a Wi-Fi word, so the model's "slow computer" stood.
+def test_clear_keyword_overrides_the_model_category():
+    result = extract(FakeLLM(category="performance"), "LAP-101 cannot get online since morning")
+    assert result.category == Category.WIFI
+
+
+def test_slow_websites_stay_a_performance_problem():
+    assert fallback.find_category("websites are slow on my laptop") == Category.PERFORMANCE
+
+
+# Review of #1: an unsupported problem kept its symptom.
+def test_symptom_without_any_problem_type_is_dropped():
+    result = extract(FakeLLM(symptoms=["broken key"]), "my keyboard has a broken key")
+    assert (result.category, result.symptoms) == (None, [])
+
+
+# Review of #1: a positive mention switched the problem.
+@pytest.mark.parametrize("text, switches", [
+    ("my internet works fine though", False), ("now the internet is down too", True)])
+def test_switch_needs_a_reported_problem(text, switches):
+    result = extract(DownLLM(), text, category=Category.VPN)
+    assert (result.category == Category.WIFI) == switches
+
+
 def test_output_check_blocks_unsupported_check_result():
     decision = Decision(action=Action.ASK, reason="r")
     assert check_output("Check result: all good", decision, state()) == SAFE_REPLY
