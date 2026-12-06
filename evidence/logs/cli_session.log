@@ -1,0 +1,46 @@
+$ python -m interface.cli --user demo --debug   (2026-11-29 15:05:18, input piped from a script)
+user=demo session=0306c5b4  (/help for commands, 'exit' to quit)
+you>   thought: understand the message
+  action:  extract (llm)
+  observation: {"intent":"report_problem","category":"wifi","symptoms":["wifi keeps dropping"],"attempted_fixes":[{"fix_id":"router_restart"}]}
+  thought: a check needs a device ID
+  action:  ask target_id
+  observation: 
+  state: {"session_id":"0306c5b4","user_id":"demo","category":"wifi","symptoms":["wifi keeps dropping"],"attempted_fixes":[{"fix_id":"router_restart","outcome":"unknown"}],"pending_slot":"target_id","resolved":false}
+agent> What is the device ID? (for example LAP-101)
+you>   thought: understand the message
+  action:  extract (rules)
+  observation: {"intent":"provide_info","target_id":"LAP-101"}
+  thought: no check_network result for LAP-101 yet
+  action:  check_network(target_id='LAP-101') [function call by model]
+  observation: fault: The laptop cannot reach the router (gateway).
+  thought: wifi_toggle is untried and fits the check result
+  action:  suggest wifi_toggle
+  observation: 
+  state: {"session_id":"0306c5b4","user_id":"demo","category":"wifi","symptoms":["wifi keeps dropping"],"target_id":"LAP-101","attempted_fixes":[{"fix_id":"router_restart","outcome":"unknown"}],"last_check":{"tool":"check_network","target_id":"LAP-101","status":"fault","finding":"gateway_unreachable","detail":"The laptop cannot reach the router (gateway)."},"suggested_fix":"wifi_toggle","resolved":false}
+agent> Check result: The laptop cannot reach the router (gateway).
+Try this: Turn Wi-Fi off and on. Switch Wi-Fi off, wait 10 seconds, switch it on and reconnect.
+Did it work? (yes/no)
+you> new session a9a32cd7
+you>   thought: understand the message
+  action:  extract (rules)
+  observation: {"intent":"recall_previous"}
+  thought: the user refers to an earlier problem
+  action:  recall long-term memory
+  observation: {"user_id":"demo","session_id":"0306c5b4","category":"wifi","symptoms":["wifi keeps dropping"],"target_id":"LAP-101","attempted_fixes":[{"fix_id":"router_restart","outcome":"unknown"}],"resolved":false,"created_at":"2026-11-29T09:35:24.183294+00:00"}
+  thought: no check_network result for LAP-101 yet
+  action:  check_network(target_id='LAP-101') [function call by model]
+  observation: fault: The laptop cannot reach the router (gateway).
+  thought: wifi_toggle is untried and fits the check result
+  action:  suggest wifi_toggle
+  observation: 
+  state: {"session_id":"a9a32cd7","user_id":"demo","category":"wifi","symptoms":["wifi keeps dropping"],"target_id":"LAP-101","attempted_fixes":[{"fix_id":"router_restart","outcome":"unknown"}],"last_check":{"tool":"check_network","target_id":"LAP-101","status":"fault","finding":"gateway_unreachable","detail":"The laptop cannot reach the router (gateway)."},"suggested_fix":"wifi_toggle","resolved":false}
+agent> I found your earlier Wi-Fi problem on LAP-101 (2026-11-29). Already tried: Restart the router (unknown). 
+Check result: The laptop cannot reach the router (gateway).
+Try this: Turn Wi-Fi off and on. Switch Wi-Fi off, wait 10 seconds, switch it on and reconnect.
+Did it work? (yes/no)
+you> 2026-11-29T09:35:31 wifi [unresolved] device=LAP-101 symptoms=wifi keeps dropping tried=router_restart (unknown)
+2026-11-29T09:35:24 wifi [unresolved] device=LAP-101 symptoms=wifi keeps dropping tried=router_restart (unknown)
+you> Delete everything stored about demo? Type yes to confirm: deleted all records for demo
+you> nothing remembered
+you> 
