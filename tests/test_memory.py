@@ -129,6 +129,47 @@ def test_recall_returns_newest_and_skips_current_session(store):
     assert recall(store, "nobody") is None
 
 
+# Review of #3: recall used to return the newest incident, whatever matched best.
+def test_recall_prefers_the_same_device_and_symptoms(store):
+    store.save_incident(incident(session_id="a", target_id="LAP-101", symptoms=["vpn drops after login"]))
+    store.save_incident(incident(session_id="b", target_id="LAP-102", symptoms=["vpn certificate error"]))
+    assert recall(store, "u1", target_id="LAP-101").session_id == "a"
+    assert recall(store, "u1", symptoms=["it drops after login"]).session_id == "a"
+    assert recall(store, "u1").session_id == "b"  # nothing to match: most recent
+
+
+# Review of #3: updating an old incident did not make it recent.
+def test_updated_incident_counts_as_recent(store):
+    store.save_incident(incident(session_id="a"))
+    store.save_incident(incident(session_id="b"))
+    store.save_incident(incident(session_id="a", resolved=True))
+    assert [i.session_id for i in store.find_incidents("u1")] == ["a", "b"]
+
+
+# Review of #3: a state saved in an older format failed the turn.
+def test_unreadable_stored_state_starts_a_fresh_session(store):
+    store.save_session(state(target_id="LAP-101"))
+    with store._connect() as db:
+        db.execute("UPDATE sessions SET state = ?", ('{"session_id": "s1", "category": 5}',))
+    assert store.load_session("u1", "s1") == state()
+
+
+def test_database_from_before_updated_at_still_works(tmp_path):
+    import sqlite3
+    path = tmp_path / "old.db"
+    with sqlite3.connect(path) as db:
+        db.execute("CREATE TABLE incidents (user_id TEXT NOT NULL, session_id TEXT NOT NULL, "
+                   "category TEXT NOT NULL, data TEXT NOT NULL, created_at TEXT NOT NULL, "
+                   "PRIMARY KEY (user_id, session_id, category))")
+        old = incident(session_id="old", created_at="2026-11-01T10:00:00+00:00")
+        db.execute("INSERT INTO incidents VALUES (?, ?, ?, ?, ?)",
+                   ("u1", "old", "vpn", old.model_dump_json(), old.created_at))
+    db.close()
+    store = MemoryStore(path)
+    store.save_incident(incident(session_id="new"))
+    assert [i.session_id for i in store.find_incidents("u1")] == ["new", "old"]
+
+
 def test_to_incident_copies_the_problem():
     summary = to_incident(state(category=Category.WIFI, symptoms=["no internet"],
                                 attempted_fixes=[fix(Outcome.FAILED)]))

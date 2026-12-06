@@ -270,14 +270,22 @@ def main():
     heading("Unsuccessful behaviour observed", 2)
     table([["Observation", "Effect", "Status"],
            ["qwen3:8b listed fixes as tried for messages such as 'hello'", "fixes wrongly skipped", "guard added"],
-           ["'LAP-101 cannot get online since morning' classed as slow computer", "wrong check would run", "open"],
-           ["'my keyboard has a broken key' produced a symptom", "unrelated message partly accepted", "open"],
+           ["'LAP-101 cannot get online since morning' classed as slow computer", "wrong check would run",
+            "fixed: keyword overrides model"],
+           ["'my keyboard has a broken key' produced a symptom", "unrelated message partly accepted",
+            "fixed: symptom dropped"],
+           ["'my password Synthetic123' and 'my wifi key is ...' were saved", "secret stored",
+            "fixed: guard widened"],
+           ["'my internet works fine' switched a VPN problem to Wi-Fi", "wrong problem", "fixed"],
+           ["Recall returned the newest past problem, not the best match", "wrong device recalled",
+            "fixed: device and symptoms scored"],
            ["Recall reply said 'without success' for an unknown outcome", "misleading", "fixed"]])
     heading("Limitations", 2)
     bullets(["English only, four problem types, mock checks, no real remediation.",
              "The model can misread a message; its tool choice is constrained to the expected tool and device.",
-             "The guard against invented fixes was added after seeing errors on the same 30 messages, so the "
-             "measured accuracy is optimistic.",
+             "The guard against invented fixes and the 'online' keyword were added after seeing errors on "
+             "the same 30 messages, so the measured accuracy is optimistic.",
+             "Recall matches words, not meaning; changing device keeps the fixes tried on the old one.",
              "Turns that use the model take several seconds; the slowest observed exceeded 8 s.",
              "No authentication or encryption; reopening the same problem type in a session overwrites its incident."])
     para("Phase II plan (not implemented): approved remediation actions with confirmation and audit logs.")

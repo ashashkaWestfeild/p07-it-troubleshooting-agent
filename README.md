@@ -72,14 +72,16 @@ their files in `evidence/`. The model comparison also needs `ollama pull qwen3:8
 ## Limitations
 - English only; four problem categories; mock checks; no real remediation.
 - The model can misread a message. Observed with `qwen3.5:9b`: "LAP-101 cannot get online
-  since morning" was classed as a slow computer.
+  since morning" was classed as a slow computer. A clear keyword now overrides the model's
+  problem type, but other wordings can still be misread.
 - The model makes the function call, but only the tool and device the policy expects are accepted;
   otherwise the policy's request runs and the trace says why.
 - Turns that use the model take several seconds.
 - Changing topic needs a clear word (VPN, printer, Wi-Fi, slow computer).
-- The guard against invented fix claims was added after seeing errors on the 30-utterance
-  set, so accuracy on that set is optimistic.
+- The guard against invented fix claims and the "online" keyword were added after seeing
+  errors on the 30-utterance set, so accuracy on that set is optimistic.
 - Reopening the same category in one session overwrites that session's incident.
+- Changing device within one problem keeps the fixes already tried on the old device.
 - No authentication or encryption; one user per session at a time.
 - The first reply after loading the model is slow.
 

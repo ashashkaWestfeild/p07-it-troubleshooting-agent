@@ -63,6 +63,12 @@ class Extractor:
         """Do not trust the model where the text can be checked directly."""
         intent = extraction.intent
         category = extraction.category or (fallback.find_category(text) if state.category is None else None)
+        # A clear keyword beats the model: "LAP-101 cannot get online" is a Wi-Fi problem
+        # even if the model says slow computer.
+        rule_category = fallback.find_category(text)
+        if (extraction.category and rule_category and rule_category != extraction.category
+                and fallback.allows_switch(text, extraction.category, rule_category)):
+            category = rule_category
 
         # Commands need an explicit phrase; those were handled by the shortcut.
         if intent in (Intent.FORGET_ME, Intent.RECALL_PREVIOUS):
@@ -93,6 +99,10 @@ class Extractor:
         symptoms = [s for s in extraction.symptoms if s.strip()]
         if state.pending_slot == "symptoms" and not symptoms and intent != Intent.OUT_OF_SCOPE:
             symptoms = [text.strip()]
+        # With no known problem and no question asked, a "symptom" such as
+        # "my keyboard has a broken key" is about something this agent does not handle.
+        if active is None and state.pending_slot is None:
+            symptoms = []
         if intent == Intent.OUT_OF_SCOPE:
             category, symptoms, fixes = None, [], {}
 
