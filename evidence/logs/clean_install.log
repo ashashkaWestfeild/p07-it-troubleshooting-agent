@@ -1,0 +1,42 @@
+Clean install check, 2026-11-29 13:58:39
+New virtual environment (only pip present), project copied to an empty folder.
+Commands: pip install --no-cache-dir -r requirements.txt ; pip install --no-cache-dir -e .
+Not covered: another computer, requirements-docs.txt, installing Ollama or pulling the model.
+
+$ python --version
+Python 3.13.13
+
+$ pip check
+No broken requirements found.
+
+$ pip list --format=freeze
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+click==8.5.1
+colorama==0.4.6
+fastapi==0.136.3
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.28.1
+idna==3.20
+iniconfig==2.3.1
+packaging==26.4
+pip==26.0.1
+pluggy==1.7.0
+pydantic==2.13.4
+pydantic_core==2.46.4
+Pygments==2.21.0
+pytest==9.1.0
+python-dotenv==1.2.2
+PyYAML==6.0.3
+starlette==1.10.0
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+uvicorn==0.49.0
+
+$ pytest -q
+........................................................................ [ 69%]
+...............................                                          [100%]
+103 passed in 4.44s
