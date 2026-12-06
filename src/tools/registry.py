@@ -1,6 +1,6 @@
 """Allowlist and dispatcher for tool calls. Owner: Tushar."""
 import logging
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
+import threading
 
 from pydantic import ValidationError
 
@@ -37,17 +37,27 @@ class ToolRegistry:
         except ValidationError:
             return self._failure(request, CheckStatus.INVALID, "The ID format is not valid.")
 
-        pool = ThreadPoolExecutor(max_workers=1)
-        try:
-            future = pool.submit(FUNCTIONS[request.tool], arguments.target_id)
-            return future.result(timeout=self.timeout_s)
-        except FutureTimeout:
+        # A daemon thread: if the check hangs, we stop waiting and the program can
+        # still close at once. (A thread pool's workers are waited for at exit.)
+        outcome: dict = {}
+        worker = threading.Thread(target=self._call, daemon=True,
+                                  args=(FUNCTIONS[request.tool], arguments.target_id, outcome))
+        worker.start()
+        worker.join(self.timeout_s)
+        if worker.is_alive():
             return self._failure(request, CheckStatus.TIMEOUT, "The check timed out.")
-        except Exception:  # a broken check must not end the conversation
-            log.exception("check %s failed", request.tool)
+        if "error" in outcome:  # a broken check must not end the conversation
+            log.error("check %s failed", request.tool, exc_info=outcome["error"])
             return self._failure(request, CheckStatus.INVALID, "The check failed to run.")
-        finally:
-            pool.shutdown(wait=False)
+        return outcome["result"]
+
+    @staticmethod
+    def _call(function, target_id: str, outcome: dict) -> None:
+        """Run one check in the worker thread and keep its result or error."""
+        try:
+            outcome["result"] = function(target_id)
+        except Exception as error:
+            outcome["error"] = error
 
     @staticmethod
     def _failure(request: CheckRequest, status: CheckStatus, detail: str) -> CheckResult:

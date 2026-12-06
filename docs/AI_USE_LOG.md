@@ -13,3 +13,4 @@
 | 2026-11-29 | Tushar | Claude Code | Model function calling | `tools/selector.py`, client method, wiring, tests, selection experiment | |
 | 2026-11-29 | Group | Claude Code | Submission material | Report draft and builder, diagrams, video run sheet, review form, ZIP script, team guide, recall wording fix | |
 | 2026-11-29 | Pritesh | Claude Code | Changes to shared base, memory and interface | Forget confirmation, removed unused error handling, split memory and interface tests, README repository link, submission check, report results read from the run | |
+| 2026-12-06 | Tushar | Claude Code | Tools timeout fix | Daemon-thread change in `tools/registry.py`, its test and notes | |

@@ -52,3 +52,31 @@ def test_results_are_deterministic():
 def test_every_tool_has_a_function_and_a_schema():
     assert set(TOOLS) == set(registry.FUNCTIONS)
     assert all(t["function"]["parameters"]["additionalProperties"] is False for t in describe_tools())
+
+
+def test_hung_check_does_not_stop_the_program_closing(tmp_path):
+    """Compare how long a separate Python process takes to exit with and without a hung check."""
+    import os
+    import subprocess
+    import sys
+    import time
+    from pathlib import Path
+
+    def seconds_to_exit(target_id, expected):
+        script = tmp_path / "check.py"
+        script.write_text("\n".join([
+            "from app.models import CheckRequest",
+            "from tools import mock_checks",
+            "from tools.registry import ToolRegistry",
+            "mock_checks.SIMULATED_HANG_S = 5",
+            f"r = ToolRegistry(timeout_s=0.2).run(CheckRequest(tool='check_network', target_id='{target_id}'))",
+            f"assert r.status.value == '{expected}'",
+        ]))
+        env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1] / "src"))
+        start = time.perf_counter()
+        subprocess.run([sys.executable, str(script)], check=True, env=env)
+        return time.perf_counter() - start
+
+    normal = seconds_to_exit("LAP-101", "fault")
+    hung = seconds_to_exit("LAP-999", "timeout")
+    assert hung < normal + 2.5  # waiting for the hung check would add about 5 s
