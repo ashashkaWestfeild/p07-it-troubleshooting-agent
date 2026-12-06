@@ -1,0 +1,11 @@
+{
+  "_note": "Synthetic devices for the mock checks. 'timeout' simulates a check that never answers.",
+  "LAP-101": {"type": "laptop", "network": "gateway_unreachable", "vpn": "ok", "performance": "ok"},
+  "LAP-102": {"type": "laptop", "network": "ok", "vpn": "certificate_expired", "performance": "ok"},
+  "LAP-103": {"type": "laptop", "network": "no_ip_address", "vpn": "service_stopped", "performance": "disk_full"},
+  "LAP-104": {"type": "laptop", "network": "ok", "vpn": "ok", "performance": "memory_pressure"},
+  "LAP-999": {"type": "laptop", "network": "timeout", "vpn": "timeout", "performance": "timeout"},
+  "PRN-01": {"type": "printer", "printer": "queue_stuck"},
+  "PRN-02": {"type": "printer", "printer": "printer_offline"},
+  "PRN-03": {"type": "printer", "printer": "paper_jam"}
+}
