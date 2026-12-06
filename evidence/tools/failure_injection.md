@@ -1,13 +1,13 @@
 # Tool failure injection
 
-Run on 2026-11-29T13:02:29, Python 3.13.13, Windows.
+Run on 2026-12-06T11:03:25, Python 3.13.13, Windows.
 
 | Case | Tool | ID | Expected | Actual | Seconds | Result |
 |---|---|---|---|---|---|---|
 | valid | check_network | `LAP-101` | fault | fault | 0.001 | PASS |
-| healthy device | check_vpn | `LAP-101` | ok | ok | 0.000 | PASS |
-| unknown device | check_network | `LAP-555` | not_found | not_found | 0.000 | PASS |
-| hanging device | check_network | `LAP-999` | timeout | timeout | 3.002 | PASS |
+| healthy device | check_vpn | `LAP-101` | ok | ok | 0.001 | PASS |
+| unknown device | check_network | `LAP-555` | not_found | not_found | 0.001 | PASS |
+| hanging device | check_network | `LAP-999` | timeout | timeout | 3.005 | PASS |
 | tool not on allowlist | run_shell | `LAP-101` | invalid | invalid | 0.000 | PASS |
 | shell injection text | check_network | `LAP-101; rm -rf /` | invalid | invalid | 0.000 | PASS |
 | path traversal text | check_network | `../../etc/passwd` | invalid | invalid | 0.000 | PASS |
