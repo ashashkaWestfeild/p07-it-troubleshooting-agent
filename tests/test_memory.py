@@ -138,6 +138,14 @@ def test_recall_prefers_the_same_device_and_symptoms(store):
     assert recall(store, "u1").session_id == "b"  # nothing to match: most recent
 
 
+def test_same_device_beats_two_shared_words(store):
+    store.save_incident(incident(session_id="mine", target_id="LAP-101",
+                                 symptoms=["vpn slow"]))
+    store.save_incident(incident(session_id="other", target_id="LAP-102",
+                                 symptoms=["vpn drops after login"]))
+    found = recall(store, "u1", target_id="LAP-101", symptoms=["drops login"])
+    assert found.session_id == "mine"
+
 # Review of #3: updating an old incident did not make it recent.
 def test_updated_incident_counts_as_recent(store):
     store.save_incident(incident(session_id="a"))
