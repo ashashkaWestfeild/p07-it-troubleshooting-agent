@@ -30,7 +30,7 @@ using any of it in the report.
 - The old problem is saved as an incident before a change of category.
 - The current incident is saved after every turn that has a category.
 - "Same problem as last time" recalls the best-matching incident from another session:
-  the same device scores 2, each shared symptom word 1, and a tie goes to the most recently
+  the same device scores 3, each shared symptom word 1, and a tie goes to the most recently
   updated. Fixes that did not work are carried over.
 - A stored state that can no longer be read starts a fresh session instead of failing.
 - "Forget me" deletes everything and that turn is not saved.

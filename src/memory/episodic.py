@@ -37,7 +37,7 @@ def recall(store: MemoryStore, user_id: str, category: Category | None = None,
            symptoms: list[str] | None = None) -> Incident | None:
     """Return the past incident that best matches, for "same problem as last time".
 
-    Score: the same device counts 2, each shared symptom word counts 1. With no
+    Score: the same device counts 3, each shared symptom word counts 1. With no
     match, or a tie, the most recently updated incident wins.
 
     Pass the current session id as exclude_session_id so that the conversation
@@ -50,7 +50,7 @@ def recall(store: MemoryStore, user_id: str, category: Category | None = None,
     wanted = _words(symptoms or [])
 
     def score(incident: Incident) -> int:
-        same_device = 2 if target_id and incident.target_id == target_id else 0
+        same_device = 3 if target_id and incident.target_id == target_id else 0
         return same_device + len(wanted & _words(incident.symptoms))
 
     return max(candidates, key=score)  # max keeps the first, most recent, on a tie
