@@ -12,6 +12,3 @@
   "my wifi key is ...") are rejected; a clear keyword ("online", "wifi") overrides the
   model's problem type; with no problem type and no question asked, symptoms are dropped;
   a topic switch needs a reported problem ("my internet works fine" does not switch).
-
-Be ready to answer: why a schema? What if the model returns bad JSON? Why is the
-accuracy on the 30 utterances optimistic?

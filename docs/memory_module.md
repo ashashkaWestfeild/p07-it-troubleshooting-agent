@@ -1,8 +1,5 @@
 # Memory module notes (owner: Pritesh)
 
-Working notes for review and viva preparation. Rewrite in your own words before
-using any of it in the report.
-
 ## Three kinds of memory
 
 | Kind | Code | Table | Lives for |
@@ -45,11 +42,3 @@ Comparison with memory off: `evidence/memory/memory_comparison.md`.
 - Recall compares words, not meaning: "no internet" and "cannot get online" share no word.
 - Changing device within one problem keeps the fixes tried on the old device.
 - Two simultaneous messages in one session can overwrite each other's state.
-
-## Questions to be ready for
-
-- How is this more than repeating the last message?
-- Why is a fix still remembered three turns later? Show the code path.
-- What happens to memory when the program restarts?
-- What would change for many users at once?
-

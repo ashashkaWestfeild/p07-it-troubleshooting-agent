@@ -12,6 +12,3 @@
   it is one allowed tool, with valid arguments, matching the problem and the user's device.
   Otherwise the policy's request runs and the trace records why.
 - Measured: `evidence/tools/tool_selection.md`.
-
-Be ready to answer: what stops `run_shell` or an injected ID? How is a timeout
-produced and handled? How would a real API replace a mock?

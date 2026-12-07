@@ -11,6 +11,3 @@ design choice and one challenge. Use synthetic data only. Close other windows.
 | 8:30-12:00 | Tushar | `tools/selector.py`, `registry.py` | UC3, LAP-555, LAP-999; `python experiments/tools/failure_injection.py` |
 | 12:00-15:30 | Pritesh | `memory/store.py`, `session.py`, `episodic.py` | UC2, `/new`, "same problem as last time", `/history`, `/forget` then `yes`; `python experiments/memory/memory_comparison.py` |
 | 15:30-16:30 | All | Limitations and one Phase II plan | |
-
-Afterwards: note each member's real timestamps in the contribution matrix, upload to
-Microsoft Stream, check the link from another account, and paste it into `STREAM_LINK.txt`.
