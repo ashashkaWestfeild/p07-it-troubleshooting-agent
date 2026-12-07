@@ -9,7 +9,6 @@
 | 2026-11-29 | Akash | Claude Code | NLU module | Complete first version of `nlu/`, `tests/test_nlu.py`, model comparison script, the 30 utterance labels, `docs/nlu_module.md` | |
 | 2026-11-29 | Tushar | Claude Code | Tool module | Complete first version of `tools/`, `tests/test_tools.py`, failure injection script, `docs/tools_module.md` | |
 | 2026-11-29 | Pritesh | Claude Code | Memory comparison and layout | Complete first version of Memory comparison script; `interface/` folder layout; README | |
-| 2026-11-29 | Group | Claude Code | Report outline | `report/report_outline.md` | |
 | 2026-11-29 | Tushar | Claude Code | Model function calling | `tools/selector.py`, client method, wiring, tests, selection experiment | |
 | 2026-11-29 | Group | Claude Code | Submission material | Report draft and builder, diagrams, video run sheet, review form, ZIP script, team guide, recall wording fix | |
 | 2026-11-29 | Pritesh | Claude Code | Changes to shared base, memory and interface | Forget confirmation, removed unused error handling, split memory and interface tests, README repository link, submission check, report results read from the run | |
