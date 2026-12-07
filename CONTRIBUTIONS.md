@@ -1,5 +1,7 @@
 # Contribution matrix
 
+Group 84, project P07 (IT Troubleshooting Dialogue Agent).
+
 | Member | Registration no. | Code owned | Tests | Experiment artifact | Cross-module review | Commit IDs | Video timestamp | Challenge resolved |
 |---|---|---|---|---|---|---|---|---|
 | Akanksha Parmar | 2025AA05350 | `src/dialogue/` | `tests/test_policy.py`, `tests/test_agent.py` | Scenario run (`evidence/dialogue/`) | #1 NLU (Akash) | e21cf16 (dialogue module, #5, merged 9a8a7a5) | | |
