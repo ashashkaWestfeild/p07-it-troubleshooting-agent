@@ -17,7 +17,4 @@ Reviewer: Singh Pritesh Sanjay Poonam. Author: Akanksha Parmar. Reviewed: pull r
 
 ## Reviewer
 
-The checks above were prepared with Claude Code (see `docs/AI_USE_LOG.md`).
 I ran `pytest tests/test_policy.py tests/test_agent.py` myself: 25 passed. I agree with the findings.
-
-Verdict: approve.
