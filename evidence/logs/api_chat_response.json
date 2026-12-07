@@ -1,0 +1,47 @@
+{
+  "reply": "Check result: The VPN certificate has expired.\nTry this: Renew the VPN certificate. Open the self-service portal and request a new certificate.\nDid it work? (yes/no)",
+  "decision": {
+    "action": "suggest",
+    "reason": "vpn_renew_certificate is untried and fits the check result",
+    "slot": null,
+    "fix_id": "vpn_renew_certificate",
+    "check": null
+  },
+  "state": {
+    "session_id": "s1",
+    "user_id": "api_demo",
+    "category": "vpn",
+    "symptoms": [
+      "VPN will not connect"
+    ],
+    "target_id": "LAP-102",
+    "attempted_fixes": [],
+    "last_check": {
+      "tool": "check_vpn",
+      "target_id": "LAP-102",
+      "status": "fault",
+      "finding": "certificate_expired",
+      "detail": "The VPN certificate has expired."
+    },
+    "suggested_fix": "vpn_renew_certificate",
+    "pending_slot": null,
+    "resolved": false
+  },
+  "trace": [
+    {
+      "thought": "understand the message",
+      "action": "extract (llm)",
+      "observation": "{\"intent\":\"report_problem\",\"category\":\"vpn\",\"symptoms\":[\"VPN will not connect\"],\"target_id\":\"LAP-102\"}"
+    },
+    {
+      "thought": "no check_vpn result for LAP-102 yet",
+      "action": "check_vpn(target_id='LAP-102') [function call by model]",
+      "observation": "fault: The VPN certificate has expired."
+    },
+    {
+      "thought": "vpn_renew_certificate is untried and fits the check result",
+      "action": "suggest vpn_renew_certificate",
+      "observation": ""
+    }
+  ]
+}
