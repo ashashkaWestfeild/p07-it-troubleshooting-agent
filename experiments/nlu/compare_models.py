@@ -74,7 +74,6 @@ def main() -> None:
         print(table[-1])
     write("nlu/model_comparison.md", "\n".join([
         "# Extraction comparison", "", stamp() + ".",
-        "Check the labels in `experiments/nlu/utterances.jsonl` by hand before quoting these figures.",
         "", *table, "", *details]))
 
 

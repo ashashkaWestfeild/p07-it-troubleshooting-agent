@@ -86,17 +86,8 @@ their files in `evidence/`. The model comparison also needs `ollama pull qwen3:8
 - No authentication or encryption; one user per session at a time.
 - The first reply after loading the model is slow.
 
-## Team workflow
-1. One branch per member, merged by pull request after the assigned reviewer approves.
-2. Commit from your own GitHub account.
-3. Agree before changing `src/app/models.py` or any fix id.
-
-Tag the submitted version `assignment-1`.
-
-## Submission
-Video plan: [docs/video_run_sheet.md](docs/video_run_sheet.md). Reviews: `docs/reviews/`.
-AI-use declarations: `docs/ai_declarations/`. Check what is pending, then build the ZIP:
-```
-python scripts/make_submission.py GROUP_ID --check
-python scripts/make_submission.py GROUP_ID
-```
+## Supporting material
+- Contribution matrix: [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
+- Video plan: [docs/video_run_sheet.md](docs/video_run_sheet.md)
+- Cross-module reviews: `docs/reviews/`
+- AI-use log and declarations: [docs/AI_USE_LOG.md](docs/AI_USE_LOG.md), `docs/ai_declarations/`

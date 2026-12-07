@@ -3,7 +3,6 @@
 # Extraction comparison
 
 Run on 2026-11-29T13:12:09, Python 3.13.13, Windows.
-Check the labels in `experiments/nlu/utterances.jsonl` by hand before quoting these figures.
 
 | System | All fields | Category | Device | Fixes | Symptom | Model answers | Median s | Max s |
 |---|---|---|---|---|---|---|---|---|
