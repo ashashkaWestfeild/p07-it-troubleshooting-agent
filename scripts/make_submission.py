@@ -10,11 +10,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDERS = ["report", "src", "tests", "experiments", "evidence", "docs", "data", "scripts"]
-FILES = ["README.md", "requirements.txt", "requirements-docs.txt", "pyproject.toml", ".env.example", ".gitignore",
+FILES = ["README.md", "requirements.txt", "pyproject.toml", ".env.example", ".gitignore",
          "CONTRIBUTIONS.md", "STREAM_LINK.txt"]
 SKIP_PARTS = {"__pycache__", ".pytest_cache", ".venv"}
 SKIP_SUFFIXES = {".pyc", ".db"}
-SKIP_NAMES = {"Report_DRAFT.docx", "report_outline.md", "build_report.py", ".env"}
+SKIP_NAMES = {"Report_DRAFT.docx", "report_outline.md", ".env"}
 
 
 def pending(group_id: str) -> list[str]:

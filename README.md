@@ -94,7 +94,6 @@ their files in `evidence/`. The model comparison also needs `ollama pull qwen3:8
 Tag the submitted version `assignment-1`.
 
 ## Submission
-Rebuilding the diagrams or report draft also needs `pip install -r requirements-docs.txt`.
 Video plan: [docs/video_run_sheet.md](docs/video_run_sheet.md). Reviews: `docs/reviews/`.
 AI-use declarations: `docs/ai_declarations/`. Check what is pending, then build the ZIP:
 ```

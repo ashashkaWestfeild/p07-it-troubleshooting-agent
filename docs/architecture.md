@@ -69,8 +69,7 @@ flowchart LR
     PO & RE --> PB[(playbook.yaml)]
 ```
 
-PNG versions for the report: `figure1_flow.png`, `figure2_components.png`
-(`python docs/make_diagrams.py`).
+PNG versions for the report: `figure1_flow.png`, `figure2_components.png`.
 
 ## Interfaces
 All data passed between components is typed in `src/app/models.py`.
