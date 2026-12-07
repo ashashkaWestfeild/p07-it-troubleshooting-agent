@@ -18,12 +18,13 @@ Diagrams and choices: [docs/architecture.md](docs/architecture.md).
 ## Team ownership
 | Member | Folder | Tests | Experiment | Evidence |
 |---|---|---|---|---|
-| Akanksha | `src/dialogue/`, `data/playbook.yaml` | `test_policy.py`, `test_agent.py` | `experiments/dialogue/` | `evidence/dialogue/` |
+| Akanksha | `src/dialogue/` | `test_policy.py`, `test_agent.py` | `experiments/dialogue/` | `evidence/dialogue/` |
 | Akash | `src/nlu/` | `test_nlu.py` | `experiments/nlu/` | `evidence/nlu/` |
 | Tushar | `src/tools/`, `data/devices.json` | `test_tools.py`, `test_selector.py` | `experiments/tools/` | `evidence/tools/` |
 | Pritesh | `src/memory/`, `src/interface/` | `test_memory.py`, `test_interface.py` | `experiments/memory/` | `evidence/memory/` |
 
-Shared: `src/app/` (data types, settings, playbook loader, wiring), `tests/test_contracts.py`.
+Shared (committed by Pritesh): `src/app/` (data types, settings, playbook loader, wiring),
+`data/playbook.yaml`, `tests/test_contracts.py`.
 
 ## Prerequisites
 - Python 3.11 or later
@@ -94,8 +95,8 @@ Tag the submitted version `assignment-1`.
 
 ## Submission
 Rebuilding the diagrams or report draft also needs `pip install -r requirements-docs.txt`.
-Video plan: [docs/video_run_sheet.md](docs/video_run_sheet.md). Review form:
-`docs/reviews/REVIEW_TEMPLATE.md`. Check what is pending, then build the ZIP:
+Video plan: [docs/video_run_sheet.md](docs/video_run_sheet.md). Reviews: `docs/reviews/`.
+AI-use declarations: `docs/ai_declarations/`. Check what is pending, then build the ZIP:
 ```
 python scripts/make_submission.py GROUP_ID --check
 python scripts/make_submission.py GROUP_ID
