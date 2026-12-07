@@ -116,9 +116,11 @@ def main():
     para("Conversational AI (S1-26_AIMLCZG521). Assignment 1, Phase I: Conversational AI System Design "
          "and Core Implementation")
     para("Project P07. Group ID: [FILL]. Coordinator: [FILL]")
-    table([["Member", "Registration no.", "Last four digits"], ["Akanksha (A)", "[FILL]", "5350"],
-           ["Akash (B)", "[FILL]", "5278"], ["Tushar (C)", "[FILL]", "5368"],
-           ["Pritesh (D)", "[FILL]", "5710"]], 10)
+    table([["Member", "Registration no.", "Last four digits"],
+           ["Akanksha Parmar (A)", "2025AA05350", "5350"],
+           ["Akash Kumar Jain (B)", "2025AB05278", "5278"],
+           ["Gangera Tushar Kantibhai Dayaben (C)", "2025AA05368", "5368"],
+           ["Singh Pritesh Sanjay Poonam (D)", "2025AA05710", "5710"]], 10)
     para("Project number: P = ((5350 + 5278 + 5368 + 5710) mod 50) + 1 = (21706 mod 50) + 1 = 6 + 1 = 7, "
          "so the allotted project is P07.")
     doc.add_page_break()
@@ -292,14 +294,18 @@ def main():
 
     heading("8. Contribution matrix (D5)")
     table([["Member", "Reg. no.", "Contribution", "Files", "Commit IDs", "Video time", "Challenge resolved"],
-           ["Akanksha", "[FILL]", "turn loop, policy", "dialogue/, playbook.yaml", "[FILL]", "[FILL]", "[FILL]"],
-           ["Akash", "[FILL]", "extraction, guards", "nlu/", "[FILL]", "[FILL]", "[FILL]"],
-           ["Tushar", "[FILL]", "function calling, checks", "tools/, devices.json", "[FILL]", "[FILL]", "[FILL]"],
-           ["Pritesh", "[FILL]", "memory, interfaces", "memory/, interface/", "[FILL]", "[FILL]", "[FILL]"]], 8)
-    table([["Member", "Experiment or review artifact", "Reviews"],
-           ["Akanksha", "scenario run", "Akash: [FILL]"], ["Akash", "model comparison", "Tushar: [FILL]"],
-           ["Tushar", "failure and tool-selection runs", "Pritesh: [FILL]"],
-           ["Pritesh", "memory on/off", "Akanksha: [FILL]"]])
+           ["Akanksha", "2025AA05350", "turn loop, policy", "dialogue/", "[FILL]", "[FILL]", "[FILL]"],
+           ["Akash", "2025AB05278", "extraction, guards", "nlu/", "[FILL]", "[FILL]", "[FILL]"],
+           ["Tushar", "2025AA05368", "function calling, checks", "tools/, devices.json", "[FILL]", "[FILL]", "[FILL]"],
+           ["Pritesh", "2025AA05710", "memory, interfaces, shared base", "memory/, interface/, app/, playbook.yaml",
+            "[FILL]", "[FILL]", "[FILL]"]], 8)
+    table([["Member", "Experiment artifact", "Cross-module review"],
+           ["Akanksha", "scenario run", "#1 NLU (Akash): [FILL] review_akanksha.md commit"],
+           ["Akash", "model comparison", "#2 Tools (Tushar): [FILL] review_akash.md commit"],
+           ["Tushar", "failure and tool-selection runs", "#3 Memory (Pritesh): [FILL] review_tushar.md commit"],
+           ["Pritesh", "memory on/off", "#5 Dialogue (Akanksha): [FILL] review_pritesh.md commit"]])
+    para("GitHub accounts: Akanksha = fany177 (commits as Aakanksha177); Akash = AJBWI; "
+         "Tushar = tushargangera; Pritesh = ashashkaWestfeild.")
 
     heading("9. Reproduction, links and references")
     code("python -m venv .venv\n.venv\\Scripts\\Activate.ps1\npip install -r requirements.txt\npip install -e .\n"
@@ -324,7 +330,10 @@ def main():
     para("We declare that the identified contributions are accurate, code and evaluation evidence are "
          "authentic, AI assistance is disclosed, and every member can explain and reproduce their own work.")
     table([["Member", "Registration no.", "Owned files / tasks", "Commit IDs / evidence", "Signature / date"]]
-          + [[m, "[FILL]", "[FILL]", "[FILL]", "[FILL]"] for m in ("Akanksha", "Akash", "Tushar", "Pritesh")])
+          + [[m, reg, "[FILL]", "[FILL]", "[FILL]"] for m, reg in (
+              ("Akanksha Parmar", "2025AA05350"), ("Akash Kumar Jain", "2025AB05278"),
+              ("Gangera Tushar Kantibhai Dayaben", "2025AA05368"),
+              ("Singh Pritesh Sanjay Poonam", "2025AA05710"))])
     doc.save(OUT)
     print(f"wrote {OUT}")
 
