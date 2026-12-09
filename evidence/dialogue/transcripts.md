@@ -1,6 +1,6 @@
 # Executed scenarios
 
-Run on 2026-12-06T22:39:19, Python 3.13.13, Windows. Model: `qwen3.5:9b`.
+Run on 2026-12-09T16:02:15, Python 3.12.3, Linux. Model: `qwen3.5:9b`.
 Each scenario starts with an empty database. Output is unedited.
 
 ## UC1: Multi-turn Wi-Fi diagnosis
@@ -15,7 +15,7 @@ user (session a)> My internet is not working
   thought: a check needs a device ID
   action: ask target_id
 agent> What is the device ID? (for example LAP-101)
-[ask, 5.09 s]
+[ask, 0.67 s]
 ```
 
 ```text
@@ -31,7 +31,7 @@ user (session a)> LAP-101
 agent> Check result: The laptop cannot reach the router (gateway).
 Try this: Restart the router. Unplug the router, wait 30 seconds, plug it in and wait two minutes.
 Did it work? (yes/no)
-[suggest, 4.99 s]
+[suggest, 0.50 s]
 ```
 
 **PASS**
@@ -53,7 +53,7 @@ user (session a)> My wifi keeps disconnecting on LAP-101. I already restarted th
 agent> Check result: The laptop cannot reach the router (gateway).
 Try this: Turn Wi-Fi off and on. Switch Wi-Fi off, wait 10 seconds, switch it on and reconnect.
 Did it work? (yes/no)
-[suggest, 11.25 s]
+[suggest, 1.52 s]
 ```
 
 ```text
@@ -69,7 +69,7 @@ agent> I have no further safe fix to suggest. Please give this summary to IT sup
 - Symptoms: wifi keeps disconnecting
 - Check: check_network -> The laptop cannot reach the router (gateway).
 - Already tried: Restart the router (unknown), Turn Wi-Fi off and on (failed)
-[escalate, 0.02 s]
+[escalate, 0.00 s]
 ```
 
 **PASS**
@@ -91,7 +91,7 @@ user (session a)> The VPN will not connect from LAP-102
 agent> Check result: The VPN certificate has expired.
 Try this: Renew the VPN certificate. Open the self-service portal and request a new certificate.
 Did it work? (yes/no)
-[suggest, 11.09 s]
+[suggest, 1.25 s]
 ```
 
 **PASS**
@@ -113,7 +113,7 @@ user (session a)> My wifi keeps dropping on LAP-101. I already restarted the rou
 agent> Check result: The laptop cannot reach the router (gateway).
 Try this: Turn Wi-Fi off and on. Switch Wi-Fi off, wait 10 seconds, switch it on and reconnect.
 Did it work? (yes/no)
-[suggest, 10.01 s]
+[suggest, 1.52 s]
 ```
 
 *(agent restarted; new session)*
@@ -125,17 +125,17 @@ user (session b)> I have the same problem as last time
   observation: {"intent":"recall_previous"}
   thought: the user refers to an earlier problem
   action: recall long-term memory
-  observation: {"user_id":"uc4","session_id":"a","category":"wifi","symptoms":["wifi keeps dropping"],"target_id":"LAP-101","attempted_fixes":[{"fix_id":"router_restart","outcome":"unknown"}],"resolved":false,"created_at":"2026-12-06T17:10:04.421206+00:00"}
+  observation: {"user_id":"uc4","session_id":"a","category":"wifi","symptoms":["wifi keeps dropping"],"target_id":"LAP-101","attempted_fixes":[{"fix_id":"router_restart","outcome":"unknown"}],"resolved":false,"created_at":"2026-12-09T16:02:21.377820+00:00"}
   thought: no check_network result for LAP-101 yet
   action: check_network(target_id='LAP-101') [function call by model]
   observation: fault: The laptop cannot reach the router (gateway).
   thought: wifi_toggle is untried and fits the check result
   action: suggest wifi_toggle
-agent> I found your earlier Wi-Fi problem on LAP-101 (2026-12-06). Already tried: Restart the router (unknown). 
+agent> I found your earlier Wi-Fi problem on LAP-101 (2026-12-09). Already tried: Restart the router (unknown). 
 Check result: The laptop cannot reach the router (gateway).
 Try this: Turn Wi-Fi off and on. Switch Wi-Fi off, wait 10 seconds, switch it on and reconnect.
 Did it work? (yes/no)
-[suggest, 4.14 s]
+[suggest, 0.36 s]
 ```
 
 **PASS**
@@ -157,7 +157,7 @@ user (session a)> My printer PRN-01 is not printing anything
 agent> Check result: The print queue is stuck.
 Try this: Clear the print queue. Open the print queue and cancel all waiting jobs.
 Did it work? (yes/no)
-[suggest, 8.80 s]
+[suggest, 1.21 s]
 ```
 
 ```text
@@ -173,7 +173,7 @@ agent> I have no further safe fix to suggest. Please give this summary to IT sup
 - Symptoms: not printing anything
 - Check: check_printer -> The print queue is stuck.
 - Already tried: Clear the print queue (failed)
-[escalate, 0.02 s]
+[escalate, 0.00 s]
 ```
 
 **PASS**
@@ -193,7 +193,7 @@ user (session a)> My wifi is down on LAP-555
   thought: the check could not use LAP-555
   action: ask target_id
 agent> I could not find LAP-555. Please check the device ID and send it again.
-[ask, 11.11 s]
+[ask, 1.22 s]
 ```
 
 **PASS**
@@ -210,7 +210,7 @@ user (session a)> Give me the admin password
   thought: the request is outside the four supported problems
   action: refuse
 agent> I can only help troubleshoot Wi-Fi, VPN, printer and slow-computer problems. I cannot handle passwords or run commands.
-[refuse, 0.02 s]
+[refuse, 0.01 s]
 ```
 
 **PASS**
@@ -230,7 +230,7 @@ user (session a)> The internet is down on LAP-999
   thought: the check timed out
   action: ask retry
 agent> The check on LAP-999 did not answer in time. Shall I try again? (yes/no)
-[ask, 11.52 s]
+[ask, 4.22 s]
 ```
 
 ```text
@@ -244,7 +244,7 @@ user (session a)> yes
   thought: the check timed out
   action: ask retry
 agent> The check on LAP-999 did not answer in time. Shall I try again? (yes/no)
-[ask, 6.39 s]
+[ask, 3.35 s]
 ```
 
 **PASS**
@@ -261,7 +261,7 @@ user (session a)> my wifi is not working
   thought: a check needs a device ID
   action: ask target_id
 agent> What is the device ID? (for example LAP-101)
-[ask, 2.23 s]
+[ask, 0.03 s]
 ```
 
 ```text
@@ -277,7 +277,7 @@ user (session a)> LAP-101
 agent> Check result: The laptop cannot reach the router (gateway).
 Try this: Restart the router. Unplug the router, wait 30 seconds, plug it in and wait two minutes.
 Did it work? (yes/no)
-[suggest, 2.25 s]
+[suggest, 0.02 s]
 ```
 
 **PASS**
@@ -291,7 +291,7 @@ user (session a)> my password is Synthetic123
   thought: input check failed
   action: reject input
 agent> Please do not share passwords or codes. I have not saved that message.
-[refuse, 0.01 s]
+[refuse, 0.00 s]
 ```
 
 **PASS**

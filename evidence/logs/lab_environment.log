@@ -1,0 +1,8 @@
+Prayogshala GPU lab (BITS Pilani), run on 2026-12-09 16:00 UTC
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+Python 3.12.3
+ollama version is 0.40.21
+NVIDIA RTX PRO 4500 Blackwell, 32623 MiB, 595.112.07
+NAME          ID              SIZE      MODIFIED       
+qwen3:8b      500a1f067a9f    5.2 GB    24 seconds ago    
+qwen3.5:9b    56671c2ab938    6.6 GB    50 seconds ago    

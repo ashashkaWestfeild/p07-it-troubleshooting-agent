@@ -1,6 +1,6 @@
 # Memory on vs off
 
-Run on 2026-12-06T22:41:57, Python 3.13.13, Windows. Model: `qwen3.5:9b`.
+Run on 2026-12-09T16:02:42, Python 3.12.3, Linux. Model: `qwen3.5:9b`.
 
 | Conversation | Memory | Router restart suggested again | Device known at end | Restart remembered at end | Last decision |
 |---|---|---|---|---|---|

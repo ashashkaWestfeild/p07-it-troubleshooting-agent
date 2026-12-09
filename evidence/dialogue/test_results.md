@@ -1,6 +1,6 @@
 # Scenario results
 
-Run on 2026-12-06T22:40:50, Python 3.13.13, Windows
+Run on 2026-12-09T16:02:31, Python 3.12.3, Linux
 
 | ID | Scenario | Expected | Result |
 |---|---|---|---|
