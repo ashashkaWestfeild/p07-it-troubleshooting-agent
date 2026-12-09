@@ -77,7 +77,8 @@ their files in `evidence/`. The model comparison also needs `ollama pull qwen3:8
   problem type, but other wordings can still be misread.
 - The model makes the function call, but only the tool and device the policy expects are accepted;
   otherwise the policy's request runs and the trace says why.
-- Turns that use the model take several seconds.
+- Turns that use the model take under a second on the lab GPU (up to about 4 s for a turn
+  with a check), and several seconds on a laptop without a GPU.
 - Changing topic needs a clear word (VPN, printer, Wi-Fi, slow computer).
 - The guard against invented fix claims and the "online" keyword were added after seeing
   errors on the 30-utterance set, so accuracy on that set is optimistic.
