@@ -2,7 +2,7 @@
 
 Conversational AI (AIMLCZG521), Assignment 1, Phase I. Group 84.
 
-Repository: https://github.com/ashashkaWestfeild/p07-it-troubleshooting-agent (private)
+Repository: https://github.com/ashashkaWestfeild/p07-it-troubleshooting-agent
 
 ## Purpose
 A multi-turn assistant for Wi-Fi, VPN, printer and slow-computer problems. It collects
