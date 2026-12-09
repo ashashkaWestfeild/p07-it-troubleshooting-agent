@@ -86,7 +86,7 @@ All data passed between components is typed in `src/app/models.py`.
 ## Technology choices
 | Choice | Why | Cost and limits |
 |---|---|---|
-| `qwen3.5:9b` on Ollama | 30/30 extraction against 27/30 for `qwen3:8b` and 16/30 for rules (`evidence/nlu/model_comparison.md`; optimistic, as the rules were tuned on the same messages) | Free, local; median 4.99 s, worst 11.11 s on the test laptop; about 6.6 GB |
+| `qwen3.5:9b` on Ollama | 30/30 extraction against 27/30 for `qwen3:8b` and 16/30 for rules (`evidence/nlu/model_comparison.md`; optimistic, as the rules were tuned on the same messages) | Free, local; median 0.68 s, worst 0.95 s per message on the Prayogshala lab GPU (RTX PRO 4500); several seconds on a laptop without a GPU; about 6.6 GB |
 | Rules before the model | Yes/no, IDs and commands answer in well under 1 s and behave the same each time | Rules must be maintained |
 | Template replies | The agent cannot invent a check result or a fix | Less natural wording |
 | Plain Python policy | Every decision is testable and appears in the trace | New behaviour needs code |
