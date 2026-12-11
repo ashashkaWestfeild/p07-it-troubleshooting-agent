@@ -2,6 +2,8 @@
 
 Conversational AI (AIMLCZG521), Assignment 1, Phase I. Group 84 (coordinator: Pritesh).
 
+Report: [report/Group_84_A1_PhaseI_Report.pdf](report/Group_84_A1_PhaseI_Report.pdf)
+
 Repository: https://github.com/ashashkaWestfeild/p07-it-troubleshooting-agent
 
 Video (Microsoft Stream, 19 min 21 s): https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05368_wilp_bits-pilani_ac_in/IQB8JDAnDxK3RqWEU-hacCn8Ad59KyQyzfYDDBkpUuRWVKI?e=kydLkB
@@ -92,6 +94,7 @@ their files in `evidence/`. The model comparison also needs `ollama pull qwen3:8
 - The first reply after loading the model is slow.
 
 ## Supporting material
+- Technical report (PDF): [report/Group_84_A1_PhaseI_Report.pdf](report/Group_84_A1_PhaseI_Report.pdf)
 - Contribution matrix: [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
 - Video link: [STREAM_LINK.txt](STREAM_LINK.txt); run sheet with timestamps: [docs/video_run_sheet.md](docs/video_run_sheet.md)
 - Cross-module reviews: `docs/reviews/`
