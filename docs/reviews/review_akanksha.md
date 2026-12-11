@@ -15,6 +15,6 @@ Reviewer: Akanksha Parmar. Author: Akash Kumar Jain. Reviewed: pull request #1 (
 - `src/nlu/guard.py`: "my password Synthetic123" and "my wifi key is ..." were accepted and saved. Fixed in #7.
 - `src/nlu/fallback.py`: "LAP-101 cannot get online" was read as a slow computer. Fixed in #7.
  
-## Reviewerreview_akanksha
+## Reviewer
  
 I ran `pytest tests/test_nlu.py` myself: 37 passed. I agree with the findings.
