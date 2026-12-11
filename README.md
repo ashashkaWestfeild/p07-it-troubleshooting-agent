@@ -1,6 +1,6 @@
 # P07: IT Troubleshooting Dialogue Agent
 
-Conversational AI (AIMLCZG521), Assignment 1, Phase I. Group 84.
+Conversational AI (AIMLCZG521), Assignment 1, Phase I. Group 84 (coordinator: Pritesh).
 
 Repository: https://github.com/ashashkaWestfeild/p07-it-troubleshooting-agent
 
