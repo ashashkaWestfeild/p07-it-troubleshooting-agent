@@ -4,6 +4,10 @@ Conversational AI (AIMLCZG521), Assignment 1, Phase I. Group 84 (coordinator: Pr
 
 Repository: https://github.com/ashashkaWestfeild/p07-it-troubleshooting-agent
 
+Video (Microsoft Stream, 19 min 21 s): https://wilpbitspilaniacin0-my.sharepoint.com/:v:/g/personal/2025aa05368_wilp_bits-pilani_ac_in/IQB8JDAnDxK3RqWEU-hacCn8Ad59KyQyzfYDDBkpUuRWVKI?e=kydLkB
+
+Video timestamps: Pritesh 00:00-01:40 and 16:08-19:21; Akanksha 01:41-06:24; Akash 06:24-11:34; Tushar 11:34-16:08.
+
 ## Purpose
 A multi-turn assistant for Wi-Fi, VPN, printer and slow-computer problems. It collects
 symptoms, remembers fixes already tried, calls a mock system check through model function
@@ -89,6 +93,6 @@ their files in `evidence/`. The model comparison also needs `ollama pull qwen3:8
 
 ## Supporting material
 - Contribution matrix: [CONTRIBUTIONS.md](CONTRIBUTIONS.md)
-- Video plan: [docs/video_run_sheet.md](docs/video_run_sheet.md)
+- Video link: [STREAM_LINK.txt](STREAM_LINK.txt); run sheet with timestamps: [docs/video_run_sheet.md](docs/video_run_sheet.md)
 - Cross-module reviews: `docs/reviews/`
 - AI-use log and declarations: [docs/AI_USE_LOG.md](docs/AI_USE_LOG.md), `docs/ai_declarations/`
